@@ -2,8 +2,10 @@
 
 <p>
   <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/header-mobile-static.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/header-static.svg">
-    <img src="assets/header.svg" alt="Diseño digital, VHDL, FPGA y computación gráfica" width="1000">
+    <source media="(max-width: 600px)" srcset="assets/header-mobile.svg">
+    <img src="assets/header.svg" alt="Del bit a la imagen: VHDL, FPGA y computación gráfica en C" width="1000">
   </picture>
 </p>
 
@@ -18,6 +20,80 @@ Mi principal interés es el diseño de sistemas digitales, especialmente la desc
 ## Formación
 
 Estudiante de **Ingeniería Electrónica** e **Ingeniería de Sistemas** en la [Pontificia Universidad Javeriana](https://www.javeriana.edu.co/inicio).
+
+## Proyectos destacados
+
+### Calculadora digital en VHDL
+
+<p>
+<a href="https://github.com/Tho0x2B/Project1_2530_Disdi">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/calculator-mobile-static.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/calculator-static.svg">
+    <source media="(max-width: 600px)" srcset="assets/calculator-mobile.svg">
+    <img src="assets/calculator.svg" alt="Ruta ilustrativa de la calculadora: A=8, B=9, SelOp=00 y resultado 72 en siete segmentos" width="1000">
+  </picture>
+</a>
+</p>
+
+Circuito combinacional con suma, resta y multiplicación para dos operandos de cuatro bits. Integra conversión a BCD, representación del signo y salida a displays de siete segmentos.
+
+*La ilustración muestra el caso `8 × 9 = 72`; no es una captura de simulación.*
+
+<p>
+  <a href="https://github.com/Tho0x2B/Project1_2530_Disdi"><img src="assets/link-code.svg" alt="Código de la calculadora" height="30"></a>
+  <a href="https://github.com/Tho0x2B/Project1_2530_Disdi/blob/main/README.md"><img src="assets/link-docs.svg" alt="Documentación de la calculadora" height="30"></a>
+</p>
+
+### Videojuego en VHDL para FPGA
+
+<p>
+<a href="https://github.com/Tho0x2B/Project2_2530_Disdi">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/game-mobile-static.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/game-static.svg">
+    <source media="(max-width: 600px)" srcset="assets/game-mobile.svg">
+    <img src="assets/game.svg" alt="Escena ilustrativa del juego con el sprite original de ImagePackage.vhd, tres enemigos y disparos" width="1000">
+  </picture>
+</a>
+</p>
+
+Generación de video VGA de **800 × 600 píxeles** y color RGB de **12 bits**. Integra entrada PS/2, sprites, máquinas de estados, movimiento, disparos y detección de colisiones.
+
+*Composición con el sprite del código fuente; no es una captura de funcionamiento en placa.*
+
+<p>
+  <a href="https://github.com/Tho0x2B/Project2_2530_Disdi"><img src="assets/link-code.svg" alt="Código del videojuego" height="30"></a>
+  <a href="https://github.com/Tho0x2B/Project2_2530_Disdi/blob/main/README.md"><img src="assets/link-docs.svg" alt="Documentación del videojuego" height="30"></a>
+</p>
+
+### Renderizador 3D en C
+
+<p>
+<a href="https://github.com/Tho0x2B/3DEngine-ThomasLeal">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/renderer-mobile-static.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/renderer-static.svg">
+    <source media="(max-width: 600px)" srcset="assets/renderer-mobile.svg">
+    <img src="assets/renderer.svg" alt="Esquema del renderizador: cámara, plano de imagen, rayo, malla STL y normal de superficie" width="1000">
+  </picture>
+</a>
+</p>
+
+Trazado de rayos sobre la CPU para modelos STL binarios. Calcula intersecciones rayo-triángulo e iluminación difusa, utiliza una cámara orbital y genera imágenes PPM de **512 × 512 píxeles**, sin bibliotecas gráficas externas.
+
+**Resultado del proyecto**
+
+<p align="center">
+<a href="https://github.com/Tho0x2B/3DEngine-ThomasLeal">
+  <img src="https://raw.githubusercontent.com/Tho0x2B/3DEngine-ThomasLeal/main/RenderFinal.gif" alt="Resultado del renderizador en C: modelo 3D con cámara orbital" width="480">
+</a>
+</p>
+
+<p>
+  <a href="https://github.com/Tho0x2B/3DEngine-ThomasLeal"><img src="assets/link-code.svg" alt="Código del renderizador" height="30"></a>
+  <a href="https://github.com/Tho0x2B/3DEngine-ThomasLeal/blob/main/README.md"><img src="assets/link-docs.svg" alt="Documentación del renderizador" height="30"></a>
+</p>
 
 ## Tecnologías
 
@@ -64,59 +140,6 @@ VHDL para lógica combinacional y secuencial, máquinas de estados y diseño par
   <a href="https://github.com/Samu-Kiss/UNI-25-30-FIS-NullPointerException/blob/main/Pontiland/pom.xml"><img src="assets/maven.svg" alt="Maven" height="48"></a>
   <a href="https://github.com/Samu-Kiss/UNI-25-30-FIS-NullPointerException/blob/main/Pontiland/pom.xml"><img src="assets/h2.svg" alt="H2" height="48"></a>
   <a href="https://github.com/Samu-Kiss/UNI-25-30-FIS-NullPointerException/tree/main/Pontiland/src/test"><img src="assets/junit.svg" alt="JUnit" height="48"></a>
-</p>
-
-## Proyectos destacados
-
-### Diseño digital
-
-<p>
-<a href="https://github.com/Tho0x2B/Project1_2530_Disdi">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/calculator-static.svg">
-    <img src="assets/calculator.svg" alt="Calculadora digital en VHDL: esquema ilustrativo de la ruta aritmética" width="850">
-  </picture>
-</a>
-</p>
-
-Circuito combinacional con suma, resta y multiplicación. Incluye conversión a BCD, representación del signo y salida para displays de siete segmentos.
-
-<p>
-  <a href="https://github.com/Tho0x2B/Project1_2530_Disdi"><img src="assets/link-code.svg" alt="Código de la calculadora" height="30"></a>
-  <a href="https://github.com/Tho0x2B/Project1_2530_Disdi/blob/main/README.md"><img src="assets/link-docs.svg" alt="Documentación de la calculadora" height="30"></a>
-</p>
-
-<p>
-<a href="https://github.com/Tho0x2B/Project2_2530_Disdi">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/game-static.svg">
-    <img src="assets/game.svg" alt="Videojuego en VHDL: ilustración de interfaz VGA, no captura de funcionamiento" width="850">
-  </picture>
-</a>
-</p>
-
-Diseño con generación de video VGA de 800 × 600 píxeles y color RGB de 12 bits. Integra entrada de teclado PS/2, sprites, máquinas de estados, movimiento, disparos y detección de colisiones.
-
-<p>
-  <a href="https://github.com/Tho0x2B/Project2_2530_Disdi"><img src="assets/link-code.svg" alt="Código del videojuego" height="30"></a>
-  <a href="https://github.com/Tho0x2B/Project2_2530_Disdi/blob/main/README.md"><img src="assets/link-docs.svg" alt="Documentación del videojuego" height="30"></a>
-</p>
-
-### Computación gráfica
-
-**[Renderizador 3D en C](https://github.com/Tho0x2B/3DEngine-ThomasLeal)**
-
-Trazado de rayos sobre la CPU para modelos STL binarios. Implementa intersección rayo-triángulo, iluminación difusa y cámara orbital; genera imágenes PPM sin bibliotecas gráficas externas.
-
-<p>
-<a href="https://github.com/Tho0x2B/3DEngine-ThomasLeal">
-  <img src="https://raw.githubusercontent.com/Tho0x2B/3DEngine-ThomasLeal/main/RenderFinal.gif" alt="Demostración del renderizador 3D con cámara orbital" width="400">
-</a>
-</p>
-
-<p>
-  <a href="https://github.com/Tho0x2B/3DEngine-ThomasLeal"><img src="assets/link-code.svg" alt="Código del renderizador 3D" height="30"></a>
-  <a href="https://github.com/Tho0x2B/3DEngine-ThomasLeal/blob/main/README.md"><img src="assets/link-docs.svg" alt="Documentación del renderizador 3D" height="30"></a>
 </p>
 
 ## Actividad en GitHub

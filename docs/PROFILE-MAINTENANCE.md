@@ -11,7 +11,7 @@ https://streak-stats.demolab.com/?user=Tho0x2B&hide_border=false&background=101e
 - `user`: cuenta consultada.
 - `locale=es`: etiquetas en español.
 - `timezone=America/Bogota`: zona horaria para determinar el día actual.
-- `disable_animations=true`: presenta las cifras inmediatamente; las animaciones decorativas del perfil permanecen en los tres SVG locales.
+- `disable_animations=true`: presenta las cifras inmediatamente; las animaciones decorativas del perfil permanecen en los cuatro SVG locales.
 - Diseño sin tema predefinido: fondo azul oscuro `101e35`, acentos cian `73dcd5` y texto claro, tomados de los SVG del perfil. Se mantienen el marco visible y las esquinas rectas. `fire` coincide con el fondo para ocultar la llama decorativa.
 - `background`, `border`, `ring`, `fire`, `stroke` y colores de texto: apariencia de la tarjeta. `card_width=560` y `card_height=190` definen sus proporciones.
 - Las cifras se calculan desde los datos de contribuciones disponibles, no se escriben manualmente. No representan todos los commits ni un nivel de experiencia.
@@ -22,9 +22,27 @@ Como alternativa, el proyecto de Streak Stats permite generar un SVG con GitHub 
 
 ## Animaciones
 
-`assets/header.svg`, `assets/calculator.svg` y `assets/game.svg` incorporan animaciones CSS dentro del propio SVG. Se insertan en el README con etiquetas `img`; no requieren JavaScript, fuentes externas ni generación periódica.
+`assets/header.svg`, `assets/calculator.svg`, `assets/game.svg` y `assets/renderer.svg` incorporan animaciones CSS dentro del propio SVG. No requieren JavaScript, fuentes externas ni generación periódica. La paleta comparte fondo `101e35`, acento `73dcd5` y texto `f4f8ff` con el resto del perfil.
 
-Las animaciones indican movimiento decorativo e ilustrativo, no actividad real de una FPGA. Cada gráfico se inserta mediante `picture`: su `source` selecciona el SVG `-static.svg` cuando se solicita `prefers-reduced-motion: reduce`. Además existe una regla CSS interna de movimiento reducido. El texto se mantiene estático y legible.
+Cada ilustración tiene cuatro variantes: escritorio, escritorio estático, móvil y móvil estático. Las composiciones móviles tienen un lienzo de 420 unidades y reorganizan los elementos; no son una reducción de las de escritorio. Los títulos de proyecto también se conservan como encabezados Markdown.
+
+El orden de `source` dentro de `picture` es importante: móvil con movimiento reducido, escritorio con movimiento reducido, móvil animado y, por último, `img` para escritorio. El umbral móvil es de 600 píxeles. Las variantes estáticas desactivan todas las clases animadas; existe además una regla CSS interna de movimiento reducido. Esto se aplica a los SVG propios, no al GIF existente del renderizador ni a preferencias del servicio externo.
+
+Las animaciones son ilustrativas, no actividad medida de una FPGA. La calculadora representa `A=8`, `B=9` y `SelOp=00` (multiplicación), con resultado 72, de acuerdo con `AritmeticUnit.vhd`; no muestra un reloj. La escena del juego usa la nave original de `ImagePackage.vhd`, pero no es una captura de una partida. El esquema del renderizador muestra el recorrido cámara–rayo–triángulo; el resultado real se mantiene en `RenderFinal.gif`.
+
+## Regeneración y pruebas
+
+Desde la raíz del repositorio, con Node.js 22 o posterior:
+
+```sh
+node scripts/generate-visuals.cjs
+node scripts/generate-visuals.cjs --check
+node --test tests/visuals.test.cjs
+```
+
+El generador no utiliza red ni dependencias. Produce los 16 SVG a partir de geometría original y de la matriz RGB444 de `assets/data/spaceship.json`. Los archivos generados se incluyen en Git para que GitHub pueda mostrarlos directamente; no hay un workflow obligatorio.
+
+Las pruebas comprueban reproducibilidad, variantes, referencias locales, procedencia y dimensiones de los sprites, conservación de tecnologías y configuración de estadísticas. La revisión visual debe comprobar además escritorio y móvil, fondos claro/oscuro, movimiento reducido y carga de imágenes; no equivale a una prueba de los proyectos VHDL o del renderizador.
 
 ## Tecnologías comprobadas
 
