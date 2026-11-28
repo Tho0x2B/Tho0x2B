@@ -5,7 +5,7 @@
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/header-mobile-static.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/header-static.svg">
     <source media="(max-width: 600px)" srcset="assets/header-mobile.svg">
-    <img src="assets/header.svg" alt="Del bit a la imagen: VHDL, FPGA y computación gráfica en C" width="1000">
+    <img src="assets/header.svg" alt="Diseño digital: VHDL, FPGA y gráficos en C" width="1000">
   </picture>
 </p>
 
@@ -23,6 +23,8 @@ Estudiante de **Ingeniería Electrónica** e **Ingeniería de Sistemas** en la [
 
 ## Proyectos destacados
 
+Las ilustraciones explican los proyectos; no son capturas de simulación o de funcionamiento en placa. El GIF del renderizador sí muestra su resultado visual.
+
 ### Calculadora digital en VHDL
 
 <p>
@@ -31,14 +33,12 @@ Estudiante de **Ingeniería Electrónica** e **Ingeniería de Sistemas** en la [
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/calculator-mobile-static.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/calculator-static.svg">
     <source media="(max-width: 600px)" srcset="assets/calculator-mobile.svg">
-    <img src="assets/calculator.svg" alt="Ruta ilustrativa de la calculadora: A=8, B=9, SelOp=00 y resultado 72 en siete segmentos" width="1000">
+    <img src="assets/calculator.svg" alt="Calculadora combinacional: 8 × 9 = 72 con SelOp=00; entradas binarias y salida en siete segmentos" width="1000">
   </picture>
 </a>
 </p>
 
 Circuito combinacional con suma, resta y multiplicación para dos operandos de cuatro bits. Integra conversión a BCD, representación del signo y salida a displays de siete segmentos.
-
-*La ilustración muestra el caso `8 × 9 = 72`; no es una captura de simulación.*
 
 <p>
   <a href="https://github.com/Tho0x2B/Project1_2530_Disdi"><img src="assets/link-code.svg" alt="Código de la calculadora" height="30"></a>
@@ -60,8 +60,6 @@ Circuito combinacional con suma, resta y multiplicación para dos operandos de c
 
 Generación de video VGA de **800 × 600 píxeles** y color RGB de **12 bits**. Integra entrada PS/2, sprites, máquinas de estados, movimiento, disparos y detección de colisiones.
 
-*Composición con el sprite del código fuente; no es una captura de funcionamiento en placa.*
-
 <p>
   <a href="https://github.com/Tho0x2B/Project2_2530_Disdi"><img src="assets/link-code.svg" alt="Código del videojuego" height="30"></a>
   <a href="https://github.com/Tho0x2B/Project2_2530_Disdi/blob/main/README.md"><img src="assets/link-docs.svg" alt="Documentación del videojuego" height="30"></a>
@@ -75,7 +73,7 @@ Generación de video VGA de **800 × 600 píxeles** y color RGB de **12 bits**. 
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/renderer-mobile-static.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/renderer-static.svg">
     <source media="(max-width: 600px)" srcset="assets/renderer-mobile.svg">
-    <img src="assets/renderer.svg" alt="Esquema del renderizador: cámara, plano de imagen, rayo, malla STL y normal de superficie" width="1000">
+    <img src="assets/renderer.svg" alt="Esquema del renderizador: cámara, plano de imagen, rayo y cubo triangulado con normal de superficie" width="1000">
   </picture>
 </a>
 </p>

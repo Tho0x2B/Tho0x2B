@@ -71,3 +71,24 @@ test('statistics configuration and original render demonstration are retained',(
  for(const expected of ['RenderFinal.gif','background=101e35','ring=73dcd5','timezone=America%2FBogota','disable_animations=true'])
   assert.ok(md.includes(expected),expected);
 });
+
+test('project cards share dimensions, typography and metadata baselines',()=>{
+ for(const name of ['calculator','game','renderer'])for(const mobile of ['', '-mobile']){
+  const svg=read('assets/'+name+mobile+'.svg');
+  assert.match(svg,new RegExp('viewBox="0 0 '+(mobile?'420':'1000')+' 440"'));
+  assert.match(svg,/font-family:Arial,Helvetica,sans-serif/);
+  assert.doesNotMatch(svg,/font-family:(?:Consolas|Menlo|monospace|"Segoe UI")/);
+  assert.match(svg,/y="414"/);
+ }
+});
+
+test('cover and renderer use a projected cube with three quadrilateral faces',()=>{
+ for(const name of ['header','renderer'])for(const mobile of ['', '-mobile']){
+  const svg=read('assets/'+name+mobile+'.svg');
+  const cube=svg.match(/<g data-object="isometric-cube"[^>]*>([\s\S]*?)<\/g>/)?.[1];
+  assert.ok(cube);
+  const faces=Array.from(cube.matchAll(/<path d="M([^Z]+)Z"/g));
+  assert.equal(faces.length,3);
+  for(const face of faces)assert.equal(face[1].split('L').length,4);
+ }
+});
